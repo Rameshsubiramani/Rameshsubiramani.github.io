@@ -1,66 +1,115 @@
 // ALL content of the site lives in this file. Edit text between quotes; keep the commas and brackets.
-// Leave email/phone as "" to hide them.
+// Empty sections (and empty email/phone) are hidden automatically.
 window.PROFILE = {
   "site": {
-    "title": "S. Ramesh — Academic Profile",
+    "title": "Ramesh Subramaniam — Academic Profile",
     "updated": "December 2026"
   },
   "person": {
-    "name": "S. Ramesh",
-    "altName": "Ramesh Subramaniam",
-    "initials": "SR",
+    "name": "Ramesh Subramaniam",
+    "altName": "S. Ramesh",
+    "initials": "RS",
     "photo": "assets/photo.jpg",
-    "title": "Assistant Professor",
-    "department": "Department of Computer Science and Engineering",
+    "title": "Assistant Professor, Department of Computer Science and Engineering",
     "institution": "Kangeyam Institute of Technology (Autonomous)",
-    "location": "Kangeyam, Tamil Nadu, India",
-    "tagline": "Teaching data structures, operating systems and applied computing; continually upskilling through FDPs and NPTEL."
+    "secondary": "Ph.D. Research Scholar, Anna University Chennai",
+    "location": "Tiruppur, Tamil Nadu, India",
+    "badge": "Assistant Professor · CSE · KIT",
+    "typing": [
+      "Assistant Professor",
+      "Ph.D. Research Scholar",
+      "Cloud Computing",
+      "Artificial Intelligence",
+      "Cybersecurity"
+    ],
+    "tagline": "Passionate about teaching, research and innovation in technology and education."
   },
-  "about": [
-    "I am an Assistant Professor in the Department of Computer Science and Engineering at Kangeyam Institute of Technology (KIT), Kangeyam, Tamil Nadu. I teach Data Structures using C to second-year ECE and EEE students and prepare course materials for M.E. CSE courses.",
-    "I am also pursuing M.E. course work and regularly take part in faculty development programmes, NPTEL courses, workshops and conferences, and guide students in presenting papers at national conferences.",
-    "(Edit this paragraph in data/profile.js — add your research interests here.)"
+  "interests": [
+    "Cloud Computing",
+    "Artificial Intelligence",
+    "Cybersecurity"
   ],
-  "interests": [],
-  "education": {
-    "note": "M.E. course work in progress. Add degrees, institutions and years here when you are ready.",
-    "degrees": [],
-    "coursework": [
-      {
-        "code": "24MCST102",
-        "title": "Advanced Operating Systems",
-        "grade": "9"
-      },
-      {
-        "code": "24MCST113",
-        "title": "Performance Analysis of Computer Systems",
-        "grade": "9"
-      },
-      {
-        "code": "24MCST214",
-        "title": "Recommender Systems",
-        "grade": "9"
-      },
-      {
-        "code": "24XXT2902",
-        "title": "IoT for Smart Systems",
-        "grade": "9"
-      }
-    ]
-  },
-  "teaching": [
+  "about": [
+    "I am an Assistant Professor at Kangeyam Institute of Technology (KIT) since October 2023, and a Ph.D. research scholar in Information and Communication Engineering at Anna University since August 2025.",
+    "My interests are cloud computing, artificial intelligence and cybersecurity, and I am passionate about teaching, research and innovation in technology and education.",
+    "I stay active in faculty development programmes and NPTEL courses, and I guide students who present their work at national conferences."
+  ],
+  "education": [
     {
-      "code": "24CSI301",
-      "title": "Data Structures using C",
-      "level": "II-year ECE and EEE (Semester III)",
-      "institution": "Kangeyam Institute of Technology",
-      "detail": "Linear and non-linear data structures, sorting and searching, hashing; includes lab practicals."
+      "degree": "Doctor of Philosophy (Ph.D.), Information and Communication Engineering",
+      "institution": "Anna University, Chennai",
+      "period": "Aug 2025 – Present"
     },
     {
-      "title": "M.E. CSE course materials",
-      "level": "M.E. CSE programme",
-      "institution": "Kangeyam Institute of Technology",
-      "detail": "Preparation of course materials, question papers and question banks."
+      "degree": "Master of Engineering (M.E.), Computer Science and Engineering",
+      "institution": "Builders Engineering College",
+      "period": "Sep 2021 – Oct 2023"
+    },
+    {
+      "degree": "Bachelor of Engineering (B.E.), Computer Science and Engineering",
+      "institution": "Dr. Nalini Institute of Engineering and Technology (Anna University, Chennai)",
+      "period": "2014 – 2018"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Assistant Professor",
+      "org": "Kangeyam Institute of Technology",
+      "type": "Full-time",
+      "period": "Oct 2023 – Present",
+      "location": "Tiruppur, Tamil Nadu",
+      "detail": "Teaches Data Structures using C (24CSI301); prepares course materials, question papers and question banks."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Google AI for K12 Educators",
+      "issuer": "Google",
+      "date": "Feb 2026"
+    },
+    {
+      "title": "PwC Switzerland – Power BI Job Simulation",
+      "issuer": "Forage",
+      "date": "Dec 2024"
+    },
+    {
+      "title": "Introduction to IoT",
+      "issuer": "NPTEL",
+      "date": "Apr 2024"
+    },
+    {
+      "title": "AWS Academy Graduate – AWS Academy Cloud Foundations",
+      "issuer": "AWS",
+      "date": "Sep 2024"
+    },
+    {
+      "title": "MongoDB Basics – ICT Academy Learnathon",
+      "issuer": "MongoDB",
+      "date": "Aug 2024"
+    },
+    {
+      "title": "Oracle Cloud Infrastructure AI Certified Foundations Associate",
+      "issuer": "Oracle",
+      "date": "Mar 2024"
+    },
+    {
+      "title": "Fundamentals of Digital Marketing",
+      "issuer": "Google Digital Garage",
+      "date": "Dec 2021"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "NPTEL Believer",
+      "detail": "NPTEL recognition, July–December 2026"
+    },
+    {
+      "title": "NPTEL Enthusiast",
+      "detail": "NPTEL recognition, July–December 2026"
+    },
+    {
+      "title": "NPTEL Discipline Star – Computer Science and Engineering",
+      "detail": "NPTEL recognition, July–December 2026"
     }
   ],
   "fdps": [
@@ -472,13 +521,13 @@ window.PROFILE = {
     ]
   },
   "publications": {
-    "note": "No publications listed yet. Add entries as {title, authors, venue, year, link} in data/profile.js.",
+    "note": "",
     "items": []
   },
   "contact": {
     "email": "",
     "phone": "",
-    "address": "Department of CSE, Kangeyam Institute of Technology, Kangeyam, Tamil Nadu, India",
+    "address": "Kangeyam Institute of Technology, Kangeyam, Tamil Nadu, India",
     "links": [
       {
         "label": "GitHub",

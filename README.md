@@ -15,11 +15,14 @@ git commit -am "Update profile" && git push
 ```
 
 ## What to fill in
-- **Photo:** upload a square photo as `assets/photo.jpg` (initials show until then).
+- **Photo:** upload a square/portrait photo as `assets/photo.jpg` (initials show until then).
 - **Email / phone:** set `contact.email` / `contact.phone` (hidden when empty).
-- **Publications:** add `{ "title":"", "authors":"", "venue":"", "year":"", "link":"" }` objects to `publications.items`.
-- **Education degrees:** add `{ "degree":"", "institution":"", "year":"" }` to `education.degrees`.
-- **Research interests:** list them in `interests`.
+- **Publications:** add `{ "title":"", "authors":"", "venue":"", "year":"", "link":"" }` objects to `publications.items`; the section appears automatically.
+- **Education / experience / certifications / achievements:** add or edit entries in `education`, `experience`, `certifications`, `achievements`.
+- **Hero typing text:** edit `person.typing`.
 - NPTEL scores: add `"score": "75"` to an NPTEL entry in `fdps`.
+- Any section with no entries is hidden automatically.
 
 Files: `index.html` (layout), `style.css` (look; colours at the top), `script.js` (renders from the data), `data/profile.js` (your content).
+
+The site is interactive (typing hero, scroll reveals, animated counters, timelines, search + filters, dark mode) and needs no build step.

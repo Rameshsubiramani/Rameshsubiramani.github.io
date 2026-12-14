@@ -3,40 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>S. Ramesh — Academic Profile</title>
-<meta name="description" content="Academic profile of S. Ramesh, Assistant Professor, Department of CSE, Kangeyam Institute of Technology.">
+<title>Ramesh Subramaniam — Academic Profile</title>
+<meta name="description" content="Academic profile of Ramesh Subramaniam, Assistant Professor, Department of CSE, Kangeyam Institute of Technology, and Ph.D. research scholar at Anna University.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,600&family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
-<header class="nav"><div class="wrap navin">
-  <a class="brand" href="#top" id="brand"></a>
-  <nav id="menu">
-    <a href="#about">About</a><a href="#education">Education</a><a href="#teaching">Teaching</a>
-    <a href="#fdps">FDPs &amp; Certifications</a><a href="#nptel">NPTEL</a><a href="#mentoring">Mentoring</a>
-    <a href="#publications">Publications</a><a href="#contact">Contact</a>
-  </nav>
-  <button id="theme" aria-label="Toggle light/dark theme" title="Toggle theme">◐</button>
+<div class="topbar"></div>
+<header class="nav" id="nav"><div class="wrap nav-in">
+  <a class="brand" href="#top"><span class="mono" id="mono"></span><span><b id="brand"></b><small id="brandsub"></small></span></a>
+  <nav class="links" id="menu" aria-label="Sections"></nav>
+  <button id="theme" class="iconbtn" aria-label="Toggle light/dark theme" title="Toggle theme">◐</button>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>
 <main id="top">
-<section class="hero"><div class="wrap heroin">
-  <div class="photo" id="photo"></div>
-  <div><h1 id="name"></h1><p class="role" id="role"></p><p class="inst" id="inst"></p><p class="tag" id="tag"></p>
-  <p class="links" id="herolinks"></p><div class="stats" id="stats"></div></div>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="badge"><i class="dot"></i><span id="badge"></span></span>
+    <h1 class="htitle" id="name"></h1>
+    <p class="typing">I am a <em id="typed"></em><span class="caret">|</span></p>
+    <p class="meta" id="role"></p><p class="meta" id="role2"></p><p class="meta" id="loc"></p>
+    <p class="lead" id="tag"></p>
+    <div class="btns" id="herolinks"></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="portrait"><div class="frame" id="photo"></div></div>
 </div></section>
-<section id="about"><div class="wrap"><h2>About</h2><div id="aboutbody"></div></div></section>
-<section id="education" class="alt"><div class="wrap"><h2>Education &amp; Coursework</h2><div id="edubody"></div></div></section>
-<section id="teaching"><div class="wrap"><h2>Teaching</h2><div id="teachbody" class="cards"></div></div></section>
-<section id="fdps" class="alt"><div class="wrap"><h2>FDPs, Workshops &amp; Certifications</h2>
-  <p class="muted">Academic year runs July to June. Filter by year or type.</p>
+<section id="about"><div class="wrap"><p class="eyebrow">Hello</p><h2 class="rv">About</h2><div id="aboutbody" class="rv about"></div><div id="chips" class="rv chips"></div></div></section>
+<section id="education" class="alt"><div class="wrap"><p class="eyebrow">Journey</p><h2 class="rv">Education</h2><div id="edubody" class="timeline"></div></div></section>
+<section id="experience"><div class="wrap"><p class="eyebrow">Work</p><h2 class="rv">Experience</h2><div id="expbody" class="timeline"></div></div></section>
+<section id="fdps" class="alt"><div class="wrap"><p class="eyebrow">Learning</p><h2 class="rv">FDPs, Workshops &amp; Certifications</h2>
+  <p class="muted rv">Academic year runs July to June. Filter by year or type, or search.</p>
+  <input id="search" class="search" type="search" placeholder="Search title, organiser, type…" aria-label="Search programmes">
   <div class="filters" id="yearfilter"></div><div class="filters" id="typefilter"></div>
   <div id="fdpbody"></div></div></section>
-<section id="nptel"><div class="wrap"><h2>NPTEL Certifications</h2><div id="nptelbody"></div></div></section>
-<section id="mentoring" class="alt"><div class="wrap"><h2>Student Mentoring &amp; Conferences</h2><div id="mentorbody"></div></div></section>
-<section id="publications"><div class="wrap"><h2>Publications</h2><div id="pubbody"></div></div></section>
-<section id="contact" class="alt"><div class="wrap"><h2>Contact &amp; Links</h2><div id="contactbody"></div></div></section>
+<section id="nptel"><div class="wrap"><p class="eyebrow">NPTEL</p><h2 class="rv">NPTEL Certifications</h2><div id="nptelbody"></div></div></section>
+<section id="certs" class="alt"><div class="wrap"><p class="eyebrow">Credentials</p><h2 class="rv">Certifications</h2><div id="certbody" class="cards"></div></div></section>
+<section id="achievements"><div class="wrap"><p class="eyebrow">Recognition</p><h2 class="rv">Achievements</h2><div id="achbody" class="cards"></div></div></section>
+<section id="mentoring" class="alt"><div class="wrap"><p class="eyebrow">Students</p><h2 class="rv">Student Mentoring &amp; Conferences</h2><div id="mentorbody"></div></div></section>
+<section id="publications"><div class="wrap"><p class="eyebrow">Research</p><h2 class="rv">Publications</h2><div id="pubbody"></div></div></section>
+<section id="contact" class="alt"><div class="wrap"><p class="eyebrow">Connect</p><h2 class="rv">Contact &amp; Links</h2><div id="contactbody"></div></div></section>
 </main>
 <footer><div class="wrap" id="foot"></div></footer>
+<button id="totop" class="totop" aria-label="Back to top" title="Back to top">↑</button>
 <script src="data/profile.js"></script>
 <script src="script.js"></script>
 </body></html>
