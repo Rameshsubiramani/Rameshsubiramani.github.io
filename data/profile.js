@@ -101,15 +101,24 @@ window.PROFILE = {
   "achievements": [
     {
       "title": "NPTEL Believer",
-      "detail": "NPTEL recognition, July–December 2026"
+      "detail": "",
+      "issuer": "NPTEL · IIT Madras · Jul–Dec 2026",
+      "criteria": "Appeared in 4/5/6/7 exams with passing at least 4 exams appeared in the current semester.",
+      "image": "assets/certs/nptel-believer.jpg"
     },
     {
       "title": "NPTEL Enthusiast",
-      "detail": "NPTEL recognition, July–December 2026"
+      "detail": "",
+      "issuer": "NPTEL · IIT Madras · Jul–Dec 2026",
+      "criteria": "Appeared in at least 8 exams in Jan 2025 – Jul 2026, passed in 75% of courses appeared (not looking for continuity here).",
+      "image": "assets/certs/nptel-enthusiast.jpg"
     },
     {
       "title": "NPTEL Discipline Star – Computer Science and Engineering",
-      "detail": "NPTEL recognition, July–December 2026"
+      "detail": "",
+      "issuer": "NPTEL · IIT Madras · Jul–Dec 2026",
+      "criteria": "Certified in courses of the same discipline, more than 50 weeks of learning, the final score in each subject ≥ 55.",
+      "image": "assets/certs/nptel-discipline-star.jpg"
     }
   ],
   "fdps": [

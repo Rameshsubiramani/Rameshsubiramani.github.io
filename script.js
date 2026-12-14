@@ -59,7 +59,23 @@ if(nptelRows.length)$("nptelbody").appendChild(table(["Course","Duration","Score
 // certs, achievements
 if(certs.length)certs.forEach(function(x){var d=el("div","card rv");d.appendChild(el("h3",null,x.title));d.appendChild(el("div","sub",x.issuer));d.appendChild(el("span","tag",x.date));$("certbody").appendChild(d)});else hide("certs");
 var ach=P.achievements||[];
-if(ach.length)ach.forEach(function(x){var d=el("div","card rv");d.appendChild(el("h3",null,"🏅 "+x.title));if(x.detail)d.appendChild(el("div","sub",x.detail));$("achbody").appendChild(d)});else hide("achievements");
+if(ach.length)ach.forEach(function(x){var d=el("div","card ach rv");
+ if(x.image){var b=el("button","thumb");b.type="button";b.setAttribute("aria-label","Enlarge certificate: "+x.title);
+  var im=el("img");im.src=x.image;im.alt=(x.title||"Certificate")+" certificate";im.loading="lazy";b.appendChild(im);
+  b.appendChild(el("span","zoom","⤢ Click to enlarge"));b.onclick=function(){openLB(x.image,im.alt,b)};d.appendChild(b)}
+ d.appendChild(el("h3",null,"🏅 "+x.title));if(x.issuer)d.appendChild(el("div","sub",x.issuer));
+ if(x.detail)d.appendChild(el("div","sub",x.detail));
+ if(x.criteria){var c=el("p","crit");c.appendChild(el("b",null,"Criteria: "));c.appendChild(document.createTextNode(x.criteria));d.appendChild(c)}
+ $("achbody").appendChild(d)});else hide("achievements");
+// lightbox
+var lb=el("div","lightbox");lb.id="lightbox";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.hidden=true;
+var lbi=el("img");lbi.alt="";var lbc=el("button","lbclose","×");lbc.type="button";lbc.setAttribute("aria-label","Close");
+var lbcap=el("div","lbcap");lb.appendChild(lbc);lb.appendChild(lbi);lb.appendChild(lbcap);document.body.appendChild(lb);
+var lbPrev=null;
+function openLB(src,alt,from){lbPrev=from||null;lbi.src=src;lbi.alt=alt;lbcap.textContent=alt;lb.hidden=false;document.body.style.overflow="hidden";lbc.focus()}
+function closeLB(){if(lb.hidden)return;lb.hidden=true;lbi.removeAttribute("src");document.body.style.overflow="";if(lbPrev)lbPrev.focus()}
+lb.addEventListener("click",closeLB);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Esc")closeLB()});
 // mentoring
 var m=P.mentoring||{},mb=$("mentorbody");if(m.intro)mb.appendChild(el("p",null,m.intro));
 (m.entries||[]).forEach(function(e){var d=el("div","card rv");d.appendChild(el("h3",null,e.event));d.appendChild(el("div","sub",[e.date,e.venue].filter(Boolean).join(" · ")));if(e.detail)d.appendChild(el("p",null,e.detail));mb.appendChild(d)});
