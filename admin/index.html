@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Profile Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="ahead"><div class="inner">
+  <a class="abrand" href="./"><span class="mono">RS</span><b>Profile Admin</b></a>
+  <span id="pill" class="pill">Loading…</span>
+  <div class="acts">
+    <button id="btnPreview" class="btn" type="button">👁 Preview</button>
+    <button id="btnSave" class="btn primary" type="button">💾 Save</button>
+    <a class="btn" href="../" target="_blank" rel="noopener">View site ↗</a>
+    <button id="btnLogout" class="btn" type="button" hidden>Log out</button>
+  </div>
+</div></header>
+<main class="amain">
+  <section id="connect" class="card">
+    <h2>Connect to GitHub</h2>
+    <p class="hint">Paste your GitHub token to enable <b>Save</b> and <b>image uploads</b>. You can already edit and preview without it. The token is used only in this browser and is sent only to api.github.com.</p>
+    <div class="row">
+      <input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub token">
+      <button id="btnConnect" class="btn primary" type="button">Connect</button>
+    </div>
+    <label class="chk"><input id="remember" type="checkbox"> Remember on this device</label>
+    <details class="how"><summary>How do I get a token?</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token).</li>
+        <li>Name it “Profile admin”. Set an <b>expiration</b> (for example 90 days).</li>
+        <li>Under <b>Repository access</b> choose <b>Only select repositories</b> and pick <code>Rameshsubiramani.github.io</code>.</li>
+        <li>Under <b>Permissions → Repository permissions</b> set <b>Contents</b> to <b>Read and write</b>. Leave everything else as “No access”.</li>
+        <li>Click <b>Generate token</b>, copy it (starts with <code>github_pat_</code>) and paste it above.</li>
+      </ol>
+    </details>
+  </section>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <div id="layout" class="layout">
+    <div class="editor">
+      <nav id="tabs" class="tabs" aria-label="Sections"></nav>
+      <div id="panel" class="panel"></div>
+    </div>
+    <aside id="previewPane" class="previewPane">
+      <div class="phead"><b>Live preview</b><button id="closePrev" class="btn" type="button">← Back to editing</button></div>
+      <iframe id="preview" title="Live preview of the site" src="../index.html?preview=1"></iframe>
+    </aside>
+  </div>
+</main>
+<script src="admin.js"></script>
+</body></html>

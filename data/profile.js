@@ -1,5 +1,5 @@
-// ALL content of the site lives in this file. Edit text between quotes; keep the commas and brackets.
-// Empty sections (and empty email/phone) are hidden automatically.
+// FALLBACK COPY. The live site reads data/profile.json (edited by /admin/). This file is only used if profile.json cannot be loaded.
+// Edit data/profile.json (or use the /admin/ page) instead of this file.
 window.PROFILE = {
   "site": {
     "title": "Ramesh Subramaniam — Academic Profile",
