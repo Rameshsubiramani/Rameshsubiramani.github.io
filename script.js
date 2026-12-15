@@ -1,8 +1,8 @@
 (function(){
 "use strict";
 var DEF={primary:"#173a2c",accent:"#c98a2b",background:"#faf7f0",darkBackground:"#0c1a14"};
-var SECS=["about","education","experience","fdps","nptel","certs","achievements","mentoring","publications","contact"];
-var LABELS={fdps:"FDPs",mentoring:"Mentoring",certs:"Certifications",nptel:"NPTEL",contact:"Contact"};
+var SECS=["about","education","experience","fdps","certificates","nptel","certs","achievements","mentoring","publications","contact"];
+var LABELS={fdps:"FDPs",certificates:"Certificates",mentoring:"Mentoring",certs:"Certifications",nptel:"NPTEL",contact:"Contact"};
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var IN_PREVIEW=window.parent!==window&&/[?&]preview=1/.test(location.search);
 function $(id){return document.getElementById(id)}
@@ -51,6 +51,8 @@ addEventListener("scroll",onScroll,{passive:true});
 tt.onclick=function(){scrollTo({top:0,behavior:reduce?"auto":"smooth"})};
 $("theme").onclick=function(){var cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var n=cur==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
 var fs={selY:"All",selT:"All",q:"",render:null};
+var cs={selY:"All",selC:"All",q:"",render:null};
+$("csearch").addEventListener("input",function(e){cs.q=e.target.value.trim().toLowerCase();if(cs.render)cs.render()});
 $("search").addEventListener("input",function(e){fs.q=e.target.value.trim().toLowerCase();if(fs.render)fs.render()});
 var ty={words:[],wi:0,ci:0,del:false,timer:0};
 function tick(){var words=ty.words,e=$("typed");if(!words.length){e.textContent="";return}
@@ -70,7 +72,7 @@ function render(P){
  var S=P.settings||{},pr=P.person||{},c=P.contact||{},all=P.fdps||[];
  applyTheme(S);
  document.title=S.siteTitle||(P.site&&P.site.title)||pr.name||"Profile";
- clear(["stats","herolinks","aboutbody","chips","edubody","expbody","yearfilter","typefilter","fdpbody","nptelbody","certbody","achbody","mentorbody","pubbody","contactbody","menu"]);
+ clear(["stats","herolinks","aboutbody","chips","edubody","expbody","yearfilter","typefilter","fdpbody","cyearfilter","ccatfilter","certfilebody","nptelbody","certbody","achbody","mentorbody","pubbody","contactbody","menu"]);
  // section order, visibility, zebra background
  var order=[],seen={};(S.sections||[]).forEach(function(o){if(o&&SECS.indexOf(o.id)>=0&&!seen[o.id]){seen[o.id]=1;order.push({id:o.id,visible:o.visible!==false})}});
  SECS.forEach(function(id){if(!seen[id])order.push({id:id,visible:true})});
@@ -91,7 +93,7 @@ function render(P){
  // data for stats
  var nptelRows=all.filter(function(x){return x.type==="NPTEL"}).sort(function(a,b){return a.year<b.year?1:-1});
  var certs=P.certifications||[];
- [["Programmes",all.length],["NPTEL Courses",nptelRows.length],["Certifications",certs.length]].forEach(function(s){if(!s[1])return;var d=el("div","stat rv");var b=el("b",null,"0");b.dataset.to=s[1];d.appendChild(b);d.appendChild(el("span",null,s[0]));$("stats").appendChild(d)});
+ [["Programmes",all.length],["Certificate files",((P.certificates||{}).items||[]).filter(function(x){return x&&x.file}).length],["NPTEL Courses",nptelRows.length],["Certifications",certs.length]].forEach(function(s){if(!s[1])return;var d=el("div","stat rv");var b=el("b",null,"0");b.dataset.to=s[1];d.appendChild(b);d.appendChild(el("span",null,s[0]));$("stats").appendChild(d)});
  // about
  var ab=$("aboutbody");(P.about||[]).forEach(function(t){ab.appendChild(el("p",null,t))});
  var ch=$("chips");(P.interests||[]).forEach(function(t){ch.appendChild(el("span",null,t))});
@@ -145,6 +147,36 @@ function render(P){
  if(!any)hide("contact");
  var ft=$("foot");ft.textContent="© "+new Date().getFullYear()+" "+(pr.name||"")+" · Last updated "+((P.site&&P.site.updated)||"")+" · ";
  var ea=el("a",null,"Edit");ea.href="admin/";ft.appendChild(ea);
+ // certificate files (view / download)
+ var CF=P.certificates||{},cf=(CF.items||[]).filter(function(x){return x&&x.file});
+ $("certintro").textContent=CF.intro||"";
+ if(cf.length){
+  var cyears=[],ccats=[];cf.forEach(function(x){var y=x.year||"Other",c=x.category||"Other";if(cyears.indexOf(y)<0)cyears.push(y);if(ccats.indexOf(c)<0)ccats.push(c)});cyears.sort();
+  if(cs.selY!=="All"&&cyears.indexOf(cs.selY)<0)cs.selY="All";
+  if(cs.selC!=="All"&&ccats.indexOf(cs.selC)<0)cs.selC="All";
+  function cchips(host,vals,get,set){host.textContent="";["All"].concat(vals).forEach(function(v){var b=el("button","chip"+(get()===v?" on":""),v);b.type="button";b.onclick=function(){set(v);cs.render()};host.appendChild(b)})}
+  function fname(p){return String(p).split("/").pop()}
+  function certCard(x){var d=el("article","card cf"),href=encodeURI(x.file);
+   var t=el("a","cthumb");t.href=href;t.target="_blank";t.rel="noopener";t.setAttribute("aria-label","View certificate: "+x.title);
+   if(x.thumb){var im=el("img");im.src=encodeURI(x.thumb);im.alt=x.title+" certificate preview";im.loading="lazy";t.appendChild(im)}else t.appendChild(el("span","cph",(x.format||"FILE")));
+   d.appendChild(t);var b=el("div","cbody");b.appendChild(el("h4",null,x.title));
+   if(x.org)b.appendChild(el("div","sub",x.org));
+   var meta=[x.date,x.kind].filter(Boolean).join(" · ");if(meta)b.appendChild(el("div","cmeta",meta));
+   var a=el("div","cacts");var v=link("View",href,"btn btn-primary btn-sm");a.appendChild(v);
+   var dl=el("a","btn btn-ghost btn-sm","Download");dl.href=href;dl.setAttribute("download",fname(x.file));a.appendChild(dl);
+   var fm=[x.format,x.size].filter(Boolean).join(" · ");if(fm)a.appendChild(el("span","cfmt",fm));
+   b.appendChild(a);d.appendChild(b);return d}
+  cs.render=function(){
+   cchips($("cyearfilter"),cyears,function(){return cs.selY},function(v){cs.selY=v});
+   cchips($("ccatfilter"),ccats,function(){return cs.selC},function(v){cs.selC=v});
+   var host=$("certfilebody");host.textContent="";var n=0;
+   cyears.forEach(function(y){if(cs.selY!=="All"&&cs.selY!==y)return;
+    var rows=cf.filter(function(x){return(x.year||"Other")===y&&(cs.selC==="All"||(x.category||"Other")===cs.selC)&&(!cs.q||[x.title,x.org,x.kind,x.category,x.date].join(" ").toLowerCase().indexOf(cs.q)>=0)});if(!rows.length)return;n+=rows.length;
+    host.appendChild(el("h3",null,"Academic Year "+y+" ("+rows.length+")"));
+    ccats.forEach(function(c){var rr=rows.filter(function(x){return(x.category||"Other")===c});if(!rr.length)return;
+     host.appendChild(el("h4","ccat",c+" ("+rr.length+")"));var g=el("div","cards cgrid");rr.forEach(function(x){g.appendChild(certCard(x))});host.appendChild(g)})});
+   if(!n)host.appendChild(el("p","muted","No certificates match your filter."))};
+  cs.render()}else hide("certificates");
  // nav from visible sections
  secs=[];
  order.forEach(function(o){var s=$(o.id);if(!s||s.style.display==="none")return;var h=s.querySelector("h2");if(!h)return;

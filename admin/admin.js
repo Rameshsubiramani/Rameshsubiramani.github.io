@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 var OWNER="Rameshsubiramani",REPO="Rameshsubiramani.github.io",BRANCH="main",PATH="data/profile.json",API="https://api.github.com",KEY="profile_admin_token";
-var SECTIONS=[["about","About"],["education","Education"],["experience","Experience"],["fdps","FDPs & Certifications"],["nptel","NPTEL"],["certs","Certifications"],["achievements","Achievements"],["mentoring","Mentoring & Conferences"],["publications","Publications"],["contact","Contact & Links"]];
+var SECTIONS=[["about","About"],["education","Education"],["experience","Experience"],["fdps","FDPs & Certifications"],["certificates","Certificates (view & download)"],["nptel","NPTEL"],["certs","Certifications"],["achievements","Achievements"],["mentoring","Mentoring & Conferences"],["publications","Publications"],["contact","Contact & Links"]];
 var DEFCOL={primary:"#173a2c",accent:"#c98a2b",background:"#faf7f0",darkBackground:"#0c1a14"};
 var state={data:null,sha:null,token:null,dirty:false,tab:"profile",uploads:{},busy:false,remoteLoaded:false};
 var uid=0;
@@ -27,6 +27,7 @@ function normalize(d){
  obj(d,"site");var P=obj(d,"person");["name","altName","initials","photo","title","institution","secondary","location","badge","tagline"].forEach(function(k){if(typeof P[k]!=="string")P[k]=""});
  ["interests","about","education","experience","certifications","achievements","fdps"].forEach(function(k){arr(d,k)});
  var m=obj(d,"mentoring");if(typeof m.intro!=="string")m.intro="";arr(m,"entries");
+ var cf=obj(d,"certificates");if(typeof cf.intro!=="string")cf.intro="";arr(cf,"items");
  var pb=obj(d,"publications");if(typeof pb.note!=="string")pb.note="";arr(pb,"items");
  var c=obj(d,"contact");["email","phone","address"].forEach(function(k){if(typeof c[k]!=="string")c[k]=""});arr(c,"links");
  return d}
@@ -119,9 +120,30 @@ function uploadImage(file){
   return gh("PUT",name,{message:"Upload image via admin",content:r.dataUrl.split(",")[1],branch:BRANCH}).then(function(){state.uploads[name]=r.dataUrl;return name})})
  .catch(function(e){if(e.message!=="no token")showMsg("err",e.status!=null?explain(e,"uploaded"):e.message);throw e})}
 // ---------- form builders ----------
+function readB64(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var u=new Uint8Array(r.result),bin="";for(var i=0;i<u.length;i+=0x8000)bin+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));res(btoa(bin))};r.onerror=function(){rej(new Error("Could not read that file."))};r.readAsArrayBuffer(file)})}
+function sizeTxt(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function uploadCert(file){
+ if(!state.token){showMsg("info","Connect with your GitHub token first to upload files.");$("connect").hidden=false;$("connect").scrollIntoView({behavior:"smooth"});return Promise.reject(new Error("no token"))}
+ var stamp=Date.now().toString(36);
+ if(/\.pdf$/i.test(file.name)||file.type==="application/pdf"){
+  if(file.size>25*1048576){showMsg("err","That PDF is larger than 25 MB. Please compress it first.");return Promise.reject(new Error("too large"))}
+  return readB64(file).then(function(c){var name="certificates/uploads/"+slug(file.name)+"-"+stamp+".pdf";
+   return gh("PUT",name,{message:"Upload certificate via admin",content:c,branch:BRANCH}).then(function(){return{path:name,format:"PDF",size:sizeTxt(file.size)}})})}
+ return resizeToJpeg(file,2000).then(function(r){var name="certificates/uploads/"+slug(file.name)+"-"+stamp+".jpg";
+  return gh("PUT",name,{message:"Upload certificate via admin",content:r.dataUrl.split(",")[1],branch:BRANCH}).then(function(){state.uploads[name]=r.dataUrl;return{path:name,format:"JPG",size:sizeTxt(Math.round(r.dataUrl.length*.73)),image:true}})})
+ .catch(function(e){if(e.message!=="no token"&&e.message!=="too large")showMsg("err",e.status!=null?explain(e,"uploaded"):e.message);throw e})}
+function certFileField(o,label){var wrap=h("div",{class:"fld wide"});wrap.appendChild(h("label",{text:label}));
+ var path=h("input",{type:"text",value:o.file||"",placeholder:"certificates/AY_…/file.pdf (filled automatically on upload)"}),fileIn=h("input",{type:"file",accept:"application/pdf,.pdf,image/*",hidden:true}),status=h("small",{class:"hint"});
+ path.addEventListener("input",function(){o.file=path.value.trim();touch()});
+ var up=h("button",{class:"btn sm primary",type:"button",text:"⬆ Upload PDF or image",onclick:function(){fileIn.click()}});
+ var view=h("a",{class:"btn sm",href:o.file?"../"+o.file:"#",target:"_blank",rel:"noopener",text:"Open current file ↗"});
+ fileIn.addEventListener("change",function(){var f=fileIn.files&&fileIn.files[0];if(!f)return;status.textContent="Uploading…";up.disabled=true;
+  uploadCert(f).then(function(r){o.file=r.path;o.format=r.format;o.size=r.size;if(r.image)o.thumb=r.path;path.value=r.path;view.href="../"+r.path;status.textContent="Uploaded ✓ (live after the next Save, about 1 minute)";touch()}).catch(function(){status.textContent=""}).then(function(){up.disabled=false;fileIn.value=""})});
+ wrap.appendChild(h("div",{class:"ctl"},path,h("div",{class:"toolbar"},up,view),status,fileIn));return wrap}
 function F(o,key,label,type,opts){opts=opts||{};var id="f"+(++uid),wrap=h("div",{class:"fld"+(opts.wide?" wide":"")}),inp,val=o[key]==null?"":o[key];
  wrap.appendChild(h("label",{for:id,text:label}));
  if(type==="image")return imageField(o,key,label,opts);
+ if(type==="certfile")return certFileField(o,label);
  if(type==="color")return colorField(o,key,label,opts);
  if(type==="lines"){var a=arr(o,key);inp=h("textarea",{id:id,rows:opts.rows||4,value:a.join("\n"),placeholder:opts.placeholder||"One per line"});
   inp.addEventListener("input",function(){var l=inp.value.split("\n").map(function(s){return s.trim()}).filter(Boolean);a.splice.apply(a,[0,a.length].concat(l));touch();if(opts.onchange)opts.onchange(l)});
@@ -191,6 +213,12 @@ var TABS=[
 ["fdps","FDPs",function(p,d){p.appendChild(h("h2",{text:"FDPs, workshops, conferences & certifications"}));p.appendChild(h("p",{class:"hint",text:"Every row of the year-wise table. Type “NPTEL” rows also appear in the NPTEL table, “Conference”/“Workshop” rows in Mentoring & Conferences."}));
  p.appendChild(dl("dlYears",yearsList()));p.appendChild(dl("dlTypes",typesList()));
  p.appendChild(listEditor({arr:d.fdps,addLabel:"Add programme",search:true,title:function(i){return(i.year?"["+i.year+"] ":"")+i.title},blank:function(){var y=yearsList();return{year:y[y.length-1]||"",title:"",type:"FDP",org:"",duration:"",days:"",mode:""}},fields:fdpFields()}))}],
+["certificates","Certificates",function(p,d){p.appendChild(h("h2",{text:"Certificates (view & download)"}));p.appendChild(h("p",{class:"hint",text:"Each item becomes a card with a preview, a View button and a Download button, grouped by academic year and category. Upload a PDF or image, then press Save."}));
+ p.appendChild(fieldGrid(d.certificates,[["intro","Intro text above the list","textarea",{wide:true,rows:2}]]));
+ function vals(k){var a=[];(d.certificates.items||[]).forEach(function(x){if(x[k]&&a.indexOf(x[k])<0)a.push(x[k])});return a.sort()}
+ p.appendChild(dl("dlCy",vals("year").concat(yearsList().filter(function(y){return vals("year").indexOf(y)<0}))));p.appendChild(dl("dlCc",vals("category")));
+ p.appendChild(listEditor({arr:d.certificates.items,addLabel:"Add certificate",search:true,title:function(i){return(i.year?"["+i.year+"] ":"")+i.title},blank:function(){var y=yearsList();return{year:y[y.length-1]||"",category:"",title:"",org:"",date:"",kind:"",file:"",thumb:"",format:"",size:""}},
+  fields:[["title","Title","text",{wide:true}],["year","Academic year (e.g. 2026–2027)","text",{list:"dlCy"}],["category","Category","text",{list:"dlCc"}],["org","Organiser / issuer","text",{wide:true}],["date","Date / period","text"],["kind","Short note (type, score…)","text"],["file","Certificate file","certfile"],["thumb","Preview image","image"],["format","Format label (PDF/JPG)","text"],["size","Size label (e.g. 320 KB)","text"]]}))}],
 ["nptel","NPTEL",function(p,d){p.appendChild(h("h2",{text:"NPTEL courses"}));p.appendChild(h("p",{class:"hint",text:"These are the FDP rows whose Type is “NPTEL”. Add the score and a note here."}));
  p.appendChild(dl("dlYears",yearsList()));p.appendChild(dl("dlTypes",typesList()));
  p.appendChild(listEditor({arr:d.fdps,filter:function(i){return i.type==="NPTEL"},addLabel:"Add NPTEL course",search:true,title:function(i){return i.title},blank:function(){var y=yearsList();return{year:y[y.length-1]||"",title:"",type:"NPTEL",org:"NPTEL (MoE, Govt. of India)",duration:"",days:"",mode:"Online"}},fields:fdpFields()}))}],

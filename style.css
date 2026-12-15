@@ -107,3 +107,22 @@ footer{padding:28px 0;text-align:center;color:#cfdcd3;background:var(--green-900
 .lbcap{color:#f1ead8;font:500 14px var(--sans);margin-top:10px;text-align:center}
 .lbclose{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:30px;line-height:1;cursor:pointer}
 .lbclose:hover{background:var(--amber);color:#1b1305}
+
+/* certificate library */
+.ccat{font:600 17px var(--sans);color:var(--ink);margin:22px 0 10px;padding-left:12px;border-left:4px solid var(--amber)}
+#certfilebody>h3{margin:34px 0 4px}
+.cgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card.cf{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.cthumb{display:block;aspect-ratio:4/3;background:var(--green-100);overflow:hidden;position:relative}
+.cthumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .4s}
+.card.cf:hover .cthumb img{transform:scale(1.04)}
+.cph{display:grid;place-items:center;height:100%;font:700 22px var(--serif);color:var(--amber-600)}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cbody h4{font:600 15.5px/1.3 var(--serif);color:var(--head);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cbody .sub{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{font:600 12px var(--sans);color:var(--amber-600);margin-top:2px}
+.cacts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:10px}
+.btn-sm{font-size:13px;padding:7px 16px;border-width:1.5px;box-shadow:none}
+.cfmt{font:500 12px var(--sans);color:var(--muted);margin-left:auto}
+@media(max-width:560px){.cgrid{grid-template-columns:1fr}.cthumb{aspect-ratio:16/10}}
+@media print{.cacts{display:none}}

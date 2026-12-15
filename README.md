@@ -35,6 +35,10 @@ Never share this token, never paste it in chat, and never put it in any file.
 ## Photos and certificate images
 In **Profile** (your photo) and **Achievements** (certificate image) press **⬆ Upload / change image**, choose a picture (on a phone you can take a new photo). The page shrinks it to at most 1000 px, saves it in `assets/uploads/` on GitHub and fills in the path for you. You must be connected (token) to upload. Then press **Save**.
 
+## Certificates (view and download)
+
+The **Certificates** section lists every certificate file by academic year and category, each with a preview, a **View** button and a **Download** button. The files live in `certificates/<academic year>/<category>/` (previews in `certificates/thumbs/`). To add one, open **/admin/ → Certificates → Add certificate**, fill in the title, year and category, then use **Upload PDF or image** and press **Save**. Uploaded files go to `certificates/uploads/`.
+
 ## Backup
 Open the **Backup** tab:
 * **⬇ Export JSON** downloads a backup file of everything.
